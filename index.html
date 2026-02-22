@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The True Line — The honest path through the noise.</title>
+  <meta name="description" content="Weekly takes on AI, business, and building a career in a world of uncertainty. No hype. No jargon. Just clear thinking.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100;0,300;0,400;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --green:       #1B5738;
+      --green-dark:  #0F3521;
+      --green-mid:   rgba(27, 87, 56, 0.5);
+      --green-faint: rgba(27, 87, 56, 0.18);
+      --paper:       #FFFFFF;
+      --panel:       rgba(255, 255, 255, 0.82);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      position: relative;
+      background: var(--paper);
+      color: var(--green-dark);
+      font-family: 'Josefin Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── CUTTING MAT BACKGROUND ─── */
+    #mat-bg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── Z-LAYER ─── */
+    header, main, footer { position: relative; z-index: 1; }
+
+    /* ─── HEADER (fully transparent) ─── */
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+    }
+
+    .logo {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      text-decoration: none;
+    }
+
+    .btn-nav {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--paper);
+      background: var(--green-dark);
+      border: 1.5px solid var(--green-dark);
+      padding: 0.55rem 1.4rem;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .btn-nav:hover {
+      background: transparent;
+      color: var(--green-dark);
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 9rem 2rem 5rem;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 2.25rem;
+      opacity: 0;
+      animation: riseIn 0.6s ease forwards 0.25s;
+    }
+
+    .hero-h1 {
+      font-size: clamp(2.4rem, 5.5vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.025em;
+      color: var(--green-dark);
+      max-width: 680px;
+      margin-bottom: 1.75rem;
+      opacity: 0;
+      animation: riseIn 0.7s ease forwards 0.45s;
+    }
+
+    .hero-sub {
+      font-size: 1.0rem;
+      line-height: 1.75;
+      color: var(--green-mid);
+      max-width: 460px;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: riseIn 0.7s ease forwards 0.65s;
+    }
+
+    .signup-wrap {
+      opacity: 0;
+      animation: riseIn 0.7s ease forwards 0.85s;
+      width: 100%;
+      max-width: 440px;
+    }
+
+    .signup-form {
+      display: flex;
+    }
+
+    .signup-form input[type="email"] {
+      flex: 1;
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.875rem;
+      padding: 0.9rem 1.25rem;
+      border: 1.5px solid var(--green);
+      border-right: none;
+      background: rgba(255, 255, 255, 0.90);
+      color: var(--green-dark);
+      outline: none;
+      border-radius: 2px 0 0 2px;
+      min-height: 48px;
+    }
+    .signup-form input[type="email"]::placeholder {
+      color: var(--green-mid);
+      letter-spacing: 0.04em;
+    }
+
+    .signup-form button {
+      font-family: 'Josefin Sans', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.9rem 1.5rem;
+      background: var(--green-dark);
+      color: var(--paper);
+      border: 1.5px solid var(--green-dark);
+      cursor: pointer;
+      border-radius: 0 2px 2px 0;
+      transition: background 0.18s;
+      white-space: nowrap;
+      min-height: 48px;
+    }
+    .signup-form button:hover { background: var(--green); }
+
+    .microcopy {
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-top: 1rem;
+      opacity: 0;
+      animation: riseIn 0.6s ease forwards 1.05s;
+    }
+
+    /* ─── SECTION DIVIDER ─── */
+    .divider {
+      height: 1px;
+      background: var(--green-faint);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── PILLARS ─── */
+    .pillars {
+      padding: 7rem 3rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+      margin-bottom: 3.5rem;
+      text-align: center;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+    }
+
+    .pillar {
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(27, 87, 56, 0.18);
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+
+    .pillar-num {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      color: var(--green-mid);
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.35;
+    }
+
+    .pillar-body {
+      font-size: 0.875rem;
+      line-height: 1.72;
+      color: rgba(15, 53, 33, 0.65);
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      padding: 7rem 3rem;
+      max-width: 580px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-body {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: var(--green-dark);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      padding: 2.5rem 3rem;
+      border-top: 1px solid var(--green-faint);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-brand {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+    }
+
+    .footer-sub {
+      font-size: 0.6rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--green-mid);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ─── MOBILE ─── */
+    @media (max-width: 768px) {
+      header { padding: 1.25rem 1.5rem; }
+      .hero-h1 { font-size: 2.1rem; }
+      .signup-form { flex-direction: column; }
+      .signup-form input[type="email"] {
+        border-right: 1.5px solid var(--green);
+        border-bottom: none;
+        border-radius: 2px 2px 0 0;
+      }
+      .signup-form button { border-radius: 0 0 2px 2px; }
+      .pillars { padding: 4rem 1.5rem; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .about { padding: 4rem 1.5rem; }
+      footer {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cutting Mat SVG Background -->
+  <svg id="mat-bg" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <!-- Header -->
+  <header>
+    <a href="/" class="logo">The True Line</a>
+    <a href="#signup" class="btn-nav">Subscribe Free</a>
+  </header>
+
+  <!-- Main -->
+  <main>
+
+    <section class="hero" id="signup">
+      <p class="hero-eyebrow">Vol. I &nbsp;·&nbsp; Est. 2026</p>
+      <h1 class="hero-h1">The honest path through the noise.</h1>
+      <p class="hero-sub">Weekly takes on AI, business, and building a career in a world of uncertainty. No hype. No jargon. Just clear thinking.</p>
+
+      <div class="signup-wrap">
+        <form class="signup-form" onsubmit="return false;">
+          <input type="email" placeholder="your@email.com" autocomplete="email">
+          <button type="submit">Subscribe Free</button>
+        </form>
+        <p class="microcopy">Free &nbsp;·&nbsp; Weekly &nbsp;·&nbsp; No spam</p>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="pillars">
+      <p class="section-label">What you'll find inside</p>
+      <div class="pillars-grid">
+        <div class="pillar">
+          <p class="pillar-num">01 ——</p>
+          <h3 class="pillar-title">Understand AI without the noise</h3>
+          <p class="pillar-body">Skip the hype and the doom-scrolling. Get the actual utility and trends that matter.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">02 ——</p>
+          <h3 class="pillar-title">Navigate your career with clarity</h3>
+          <p class="pillar-body">Real talk on finding meaning and direction in an unpredictable job market.</p>
+        </div>
+        <div class="pillar">
+          <p class="pillar-num">03 ——</p>
+          <h3 class="pillar-title">Think better about business</h3>
+          <p class="pillar-body">Analytical breakdowns of the systems and strategies shaping our world.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <section class="about">
+      <p class="section-label" style="margin-bottom:2rem;">About</p>
+      <p class="about-body">I started The True Line because I was tired of recycled LinkedIn advice and AI fear-mongering. This is where I share what I'm figuring out—honestly and clearly. Think of it as a weekly deep-dive from a smart friend who actually did the homework.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">The True Line</span>
+    <span class="footer-sub">One straight line through the noise. &nbsp;© 2026</span>
+  </footer>
+
+  <script>
+  (function () {
+    const svg = document.getElementById('mat-bg');
+    const ns  = 'http://www.w3.org/2000/svg';
+    const GREEN = '#1B5738';
+
+    function el(tag, attrs) {
+      const e = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+      return e;
+    }
+
+    function line(x1, y1, x2, y2, w, op, dash) {
+      const attrs = { x1, y1, x2, y2, stroke: GREEN, 'stroke-width': w, opacity: op };
+      if (dash) attrs['stroke-dasharray'] = dash;
+      return el('line', attrs);
+    }
+
+    function draw() {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+      const W = window.innerWidth;
+      const H = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+
+      const FINE  = 20;
+      const MAJOR = 100;
+      const D     = Math.sqrt(W * W + H * H);
+
+      /* ── Layer 1: Fine grid — dotted, barely-there ── */
+      for (let x = 0; x <= W; x += FINE)  svg.appendChild(line(x, 0, x, H, 0.5, 0.10, '1 5'));
+      for (let y = 0; y <= H; y += FINE)  svg.appendChild(line(0, y, W, y, 0.5, 0.10, '1 5'));
+
+      /* ── Layer 2: Major grid — solid, readable ── */
+      for (let x = 0; x <= W; x += MAJOR) svg.appendChild(line(x, 0, x, H, 1.0, 0.28));
+      for (let y = 0; y <= H; y += MAJOR) svg.appendChild(line(0, y, W, y, 1.0, 0.28));
+
+      /* ── Layer 3: Diagonals — long-dash, full document height ── */
+      const dSp = 120;
+      for (let i = -H; i < W + H; i += dSp) {
+        svg.appendChild(line(i, 0, i + H, H, 0.8, 0.22, '10 7'));
+      }
+      for (let i = -H; i < W + H; i += dSp) {
+        svg.appendChild(line(i + H, 0, i, H, 0.8, 0.22, '10 7'));
+      }
+
+      /* ── Compass system — origin: bottom-left of first viewport
+         Upper half visible on load; lower half discovered on scroll ── */
+      const ox = 0, oy = window.innerHeight;
+
+      /* Layer 4a: Arcs sweeping UPWARD (visible at page load) */
+      for (let r = 80; r < D + 80; r += 80) {
+        const ax = ox + r, ay = oy;   // right along baseline
+        const bx = ox,     by = oy - r; // up along left edge
+        svg.appendChild(el('path', {
+          d: `M ${ax} ${ay} A ${r} ${r} 0 0 0 ${bx} ${by}`,
+          stroke: GREEN, 'stroke-width': 1.2, fill: 'none', opacity: 0.34
+        }));
+        /* radius label every 160px */
+        if (ax <= W && r % 160 === 0) {
+          const t = el('text', {
+            x: ax - 5, y: oy - 7,
+            fill: GREEN, 'font-size': 8,
+            'font-family': 'Josefin Sans, sans-serif',
+            opacity: 0.48, 'text-anchor': 'end'
+          });
+          t.textContent = `${Math.round(r / 10)}"`;
+          svg.appendChild(t);
+        }
+      }
+
+      /* Layer 4b: Arcs sweeping DOWNWARD (discovered on scroll) */
+      for (let r = 80; r < D + 80; r += 80) {
+        const ax = ox + r, ay = oy;
+        const bx = ox,     by = oy + r;
+        svg.appendChild(el('path', {
+          d: `M ${ax} ${ay} A ${r} ${r} 0 0 1 ${bx} ${by}`,
+          stroke: GREEN, 'stroke-width': 1.0, fill: 'none', opacity: 0.26
+        }));
+        if (r % 160 === 0 && oy + r <= H) {
+          const t = el('text', {
+            x: 5, y: oy + r - 6,
+            fill: GREEN, 'font-size': 8,
+            'font-family': 'Josefin Sans, sans-serif',
+            opacity: 0.40, 'text-anchor': 'start'
+          });
+          t.textContent = `${Math.round(r / 10)}"`;
+          svg.appendChild(t);
+        }
+      }
+
+      /* Layer 5: Angle lines — radiate both UP and DOWN from origin */
+      [15, 30, 45, 60, 75].forEach(deg => {
+        const rad = deg * Math.PI / 180;
+        const reach = D * 1.1;
+
+        /* upward ray */
+        svg.appendChild(line(ox, oy,
+          ox + reach * Math.cos(rad), oy - reach * Math.sin(rad),
+          1.6, 0.44));
+
+        /* downward ray (mirrored below the horizontal) */
+        svg.appendChild(line(ox, oy,
+          ox + reach * Math.cos(rad), oy + reach * Math.sin(rad),
+          1.2, 0.28));
+
+        /* degree label — on the upward ray, near origin */
+        const labelR = 110;
+        const t = el('text', {
+          x: ox + labelR * Math.cos(rad),
+          y: oy - labelR * Math.sin(rad),
+          fill: GREEN, 'font-size': 10,
+          'font-family': 'Josefin Sans, sans-serif',
+          'font-weight': 'bold',
+          opacity: 0.62, 'text-anchor': 'middle'
+        });
+        t.textContent = `${deg}\u00b0`;
+        svg.appendChild(t);
+      });
+
+      /* Secondary arcs — dashed, from top-right corner ── */
+      const ox2 = W, oy2 = 0;
+      for (let r = 120; r < D + 80; r += 120) {
+        const ax = ox2 - r, ay = oy2;
+        const bx = ox2,     by = oy2 + r;
+        svg.appendChild(el('path', {
+          d: `M ${ax} ${ay} A ${r} ${r} 0 0 1 ${bx} ${by}`,
+          stroke: GREEN, 'stroke-width': 0.7, fill: 'none', opacity: 0.16,
+          'stroke-dasharray': '5 7'
+        }));
+      }
+
+      /* ── Ruler ticks — left edge, full height ── */
+      for (let y = MAJOR; y < H; y += MAJOR) {
+        svg.appendChild(line(0, y, 20, y, 1.0, 0.42));
+        const t = el('text', {
+          x: 24, y: y + 3,
+          fill: GREEN, 'font-size': 9,
+          'font-family': 'Josefin Sans, sans-serif',
+          opacity: 0.46, 'text-anchor': 'start'
+        });
+        t.textContent = `${Math.round(y / MAJOR)}`;
+        svg.appendChild(t);
+      }
+
+      /* ── Ruler ticks — bottom edge ── */
+      for (let x = MAJOR; x < W; x += MAJOR) {
+        svg.appendChild(line(x, H - 20, x, H, 1.0, 0.42));
+        const t = el('text', {
+          x, y: H - 24,
+          fill: GREEN, 'font-size': 9,
+          'font-family': 'Josefin Sans, sans-serif',
+          opacity: 0.46, 'text-anchor': 'middle'
+        });
+        t.textContent = `${Math.round(x / MAJOR)}`;
+        svg.appendChild(t);
+      }
+
+      /* ── Frame border ── */
+      svg.appendChild(el('rect', {
+        x: 1, y: 1, width: W - 2, height: H - 2,
+        stroke: GREEN, 'stroke-width': 1.2, fill: 'none', opacity: 0.26
+      }));
+
+    }
+
+    /* Draw after full layout is resolved so scrollHeight is accurate */
+    window.addEventListener('load', draw);
+    let raf;
+    window.addEventListener('resize', () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(draw);
+    });
+  })();
+  </script>
+
+</body>
+</html>
